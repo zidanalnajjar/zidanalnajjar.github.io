@@ -27,3 +27,7 @@ title = "Zidan's Blog"
     name = "About me"
     pageRef = "/about"
     weight = 3
+
+[caches]
+    [caches.images]
+    dir = ':cacheDir/images'
