@@ -1,15 +1,18 @@
 {{define "main"}}
 <article>
     <h1 class="page-title">{{.Title}}</h1>
-    <p class="post-date">{{.Date.Format "Jan 2, 2006"}} · Reading time: {{.ReadingTime}} {{if eq .ReadingTime 1}}minute{{else}}minutes{{end}}{{with .GetTerms "tags"}} ·{{range .}} <span class="tag-label">#{{lower .LinkTitle}}</span>{{end}}{{end}}</p>
-    <div class="content">
+    <div class="post-date">
+        <span>{{.Date.Format "Jan 2, 2006"}}</span>
+        <span>Reading time: {{.ReadingTime}} {{if eq .ReadingTime 1}}minute{{else}}minutes{{end}}</span>
+        {{with .GetTerms "tags"}}<span>Topics: {{range $i, $tag := .}}{{if $i}}, {{end}}<span class="tag-label">{{$tag.LinkTitle}}</span>{{end}}</span>{{end}}
+    </div>
         {{.Content}}
     </div>
 </article>
 
 <div class="post-end">
         <p class="share">Share on:
-        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{.Permalink}}" target="_blank" rel="noopener"><span class="icon icon-linkedin"></span></a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{.Permalink}}" target="_blank" rel="noopener"><span class="icon icon-linkedin"></span></a>
         <a href="https://www.facebook.com/sharer/sharer.php?u={{.Permalink}}" target="_blank" rel="noopener"><span class="icon icon-facebook"></span></a>
         <a href="mailto:?subject={{.Title}}&body={{.Permalink}}"><span class="icon icon-email"></span></a>
     </p>

@@ -1,9 +1,10 @@
 locale = "en-us"
-title = "Zidan's Blog"
+title = "Zidan's Tech Blog"
 
 [params]
-    subheader = "My notes on computer science"
     author = "Zidan Alnajjar"
+    github = "https://github.com/zidanalnajjar"
+    linkedin = "https://www.linkedin.com/in/your-profile/"
 
 [markup.highlight]
     style = "github-dark"
