@@ -1,0 +1,22 @@
+{{define "main"}}
+<h1 class="page-title">Results for "{{.Title}}"</h1>
+<div class="content">
+<ul class="result-list">
+    {{range (.Paginate .Pages).Pages}}
+    <li>
+        <a class="post-title" href="{{.RelPermalink}}">{{.Title}}</a>
+        <span class="post-date">{{.Date.Format "Jan 2, 2006"}} · Reading time: {{.ReadingTime}} {{if eq .ReadingTime 1}}minute{{else}}minutes{{end}}{{with .GetTerms "tags"}} ·{{range .}} <span class="tag-label">#{{lower .LinkTitle}}</span>{{end}}{{end}}</span>
+    </li>
+    {{end}}
+</ul>
+{{with .Paginator}}
+{{if gt .TotalPages 1}}
+<nav class="pager">
+    {{with .Prev}}<a href="{{.URL}}">← Newer posts</a>{{end}}
+    {{if and .HasPrev .HasNext}} | {{end}}
+    {{with .Next}}<a href="{{.URL}}">Older posts →</a>{{end}}
+</nav>
+{{end}}
+{{end}}
+</div>
+{{end}}

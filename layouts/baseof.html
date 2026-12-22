@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>{{if .IsHome}}{{site.Title}}{{else}}{{.Title}} - {{site.Title}}{{end}}</title>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{"css/style.css" | relURL}}">
+    </head>
+    <body>
+        <header>
+            <div class="site-header">
+                <div>
+                    <h1 class="site-title">{{site.Title}}</h1>
+                    <p class="subheader">{{site.Params.subheader}}</p>
+                </div>
+                    <div class="social">
+                    <span class="icon icon-github"></span>
+                    <span class="icon icon-linkedin"></span>
+                    <span class="icon icon-email"></span>
+                </div>
+            </div>
+            <nav class="site-nav">
+                <ul>
+                    {{range site.Menus.main}}
+                    <li><a href="{{.URL}}"{{if $.IsMenuCurrent "main" .}} aria-current="page"{{end}}>{{.Name}}</a></li>
+                    {{end}}
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            {{block "main" .}}{{end}}
+        </main>
+
+        <footer>© {{now.Year}} {{site.Params.author}}</footer>
+    </body>
+</html>
